@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Quince Alinne</title>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f7;
+            color: #333;
+            overflow-x: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .background-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: blur(8px);
+            opacity: 0.8;
+        }
+
+        .invitation-container {
+            width: 90%;
+            max-width: 400px;
+            height: 85vh;
+            overflow-y: auto;
+            margin: 20px auto;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            position: relative;
+            scroll-behavior: smooth;
+        }
+
+        .invitation-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .invitation-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .invitation-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 10px;
+        }
+
+        .page {
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 12px 0; /* reducido para acercar contenido */
+        }
+
+        .no-quince {
+            font-family: 'Alex Brush', cursive;
+            font-size: 4.5rem;
+            font-weight: 400;
+            letter-spacing: normal;
+            margin-bottom: 8px; /* reducido para acercar el párrafo siguiente */
+            color: #ab8412; /* color elegido - cámbialo si prefieres otro */
+        }
+
+        .alinne {
+            font-family: 'Alex Brush', cursive;
+            font-size: 4.5rem;
+            font-weight: 400;
+            letter-spacing: normal;
+            margin-bottom: 8px; /* añade separación controlada bajo el título */
+            color: #ab8412; /* color elegido - cámbialo si prefieres otro */
+        }
+
+        /* Estilos para la corona encima del título */
+        .crown {
+            display: block;
+            width: 220px;         /* tamaño por defecto, se adapta con max-width */
+            max-width: 60%;
+            height: auto;
+            margin: 0 auto 6px;   /* centrada y con pequeño espacio debajo */
+            filter: drop-shadow(0 6px 8px rgba(0,0,0,0.12));
+        }
+
+        /* Separador decorativo entre secciones */
+        .separator {
+            display: block;
+            width: 280px;
+            max-width: 85%;
+            height: auto;
+            margin: 24px auto;
+            opacity: 0.85;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.08));
+        }
+
+        .poem {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #444;
+            font-weight: 300;
+        }
+
+        .highlight {
+            font-style: italic;
+            font-weight: 550;
+            margin: 15px 0;
+            color: #444;
+        }
+
+        .invitation-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #444;
+            font-weight: 300;
+            margin-top: 20px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            margin: 20px 0 10px;
+            color: #333;
+            font-weight: 400;
+        }
+
+        .names {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #444;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        .date-section {
+            margin: 20px 0;
+        }
+
+        .month {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .day {
+            font-size: 4rem;
+            font-weight: 300;
+            color: #333;
+            line-height: 1;
+        }
+
+        .day-of-week {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #333;
+            margin: 5px 0;
+        }
+
+        .year {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .time {
+            font-family: 'Alex Brush', cursive;
+            font-size: 1.5rem;
+            font-weight: 650;
+            color: #B76E79;
+            margin: 10px 0;
+        }
+
+        .location {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #444;
+            font-weight: 300;
+            margin: 10px 0;
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            padding: 20px 0;
+        }
+
+        .btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid #B76E79;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .btn i {
+            font-size: 24px;
+            color: #ab8412;
+        }
+
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            opacity: 0.8;
+            border-radius: 50%;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .invitation-container {
+                width: 95%;
+                padding: 15px;
+            }
+            
+            .no-quince {
+                font-size: 2rem;
+            }
+            
+            .alinne {
+                font-size: 2.8rem;
+            }
+            
+            .crown {
+                width: 140px;
+                max-width: 70%;
+                margin-bottom: 4px;
+            }
+
+            .separator {
+                width: 200px;
+                margin: 16px auto;
+            }
+            
+            .day {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-container">
+        <!-- Aquí puedes colocar tu imagen de fondo -->
+        <img src="" alt="Background" class="background-image" id="backgroundImage">
+    </div>
+
+    <div class="invitation-container" id="invitationContainer">
+        <div class="page">
+            <!-- Imagen de corona: coloca tu archivo en images/tiara.png -->
+            <img src="images/Corona.png" alt="Corona" class="crown" loading="lazy">
+            <div class="no-quince">Mis Quince</div>
+            <div class="alinne">Alinne</div>
+        </div>
+
+        <!-- Separador decorativo -->
+        <img src="images/Separador m.png" alt="Separador decorativo" class="separator" loading="lazy">
+
+        <div class="page">
+            <div class="poem">
+                Dicen que<br>
+                cuando despertamos<br>
+                tenemos 10 segundos para<br>
+                recordar lo que soñamos<br>
+                la noche anterior. Un sueño<br>
+                que hoy es esta realidad :<br>
+                <span class="highlight">"Mi fiesta de 15 años"</span><br>
+                tu presencia ayudará a transformar mi noche<br>
+                inolvidable en el día mas importante de mi vida.
+            </div>
+            <div class="alinne">Alinne</div>
+            <div class="invitation-text">
+                Hay momentos inolvidables que se atesoran en<br>
+                el corazón para siempre, por esta razón,<br>
+                quiero que compartas conmigo este<br>
+                día tan especial junto a mí.
+            </div>
+        </div>
+
+        <!-- Separador decorativo -->
+        <img src="images/Separador m.png" alt="Separador decorativo" class="separator" loading="lazy">
+
+        <div class="page">
+            <div class="invitation-text">
+                Tenemos el agrado de invitar a<br>
+                usted y su familia a celebrar<br>
+                <span class="highlight">"Mis 15 años en compañía de mis:</span>
+            </div>
+            
+            <div class="section-title"><strong>Padres</strong></div>
+            <div class="names">
+                Profr. Victoriano Reyes Hernández<br>
+                Dra. Araceli Juan Hernández
+            </div>
+            
+            <div class="section-title"><strong>Padrinos</strong></div>
+            <div class="names">
+                Sr. Israel Hernández Hernández<br>
+                Profra. Natalia Bautista Martínez
+            </div>
+        </div>
+
+        <!-- Separador decorativo -->
+        <img src="images/Separador m.png" alt="Separador decorativo" class="separator" loading="lazy">
+
+        <div class="page">
+            <div class="date-section">
+                <div class="month">Lunes<br>-----------</div>
+                <div class="day">29</div>
+                <div class="day-of-week">-------------<br>Diciembre</div>
+                <div class="year">2025<br>-----------</div>
+                <div class="time">3:00pm</div>
+            </div>
+            
+            <div class="section-title"><strong>MISA</strong></div>
+            <div class="time">1:00pm</div>
+            
+            <div class="section-title"><strong>Ubicación</strong></div>
+            <div class="location">
+                Parroquia San Cristóbal<br>
+                Ixhuatlán de Madero.
+            </div>
+            
+            <div class="section-title"><strong>Recepción</strong></div>
+            <div class="location">
+                Galera ejidal<br>
+                Cuahueloco Ixhuatlán<br>
+                De Madero ver.
+            </div>
+        </div>
+
+        <div class="buttons-container">
+            <div class="btn" id="musicBtn">
+                <i class="fas fa-music"></i>
+            </div>
+            <div class="btn" id="confettiBtn">
+                <i class="fas fa-gift"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <script>
+        // Elementos DOM
+        const backgroundImage = document.getElementById('backgroundImage');
+        const invitationContainer = document.getElementById('invitationContainer');
+        const musicBtn = document.getElementById('musicBtn');
+        const confettiBtn = document.getElementById('confettiBtn');
+        const confettiContainer = document.getElementById('confettiContainer');
+        
+        // Colores del confeti basados en la invitación
+        const confettiColors = ['#f8d7da', '#d1ecf1', '#d4edda', '#fff3cd', '#e2e3e5'];
+        
+        // Audio
+        let audio = null;
+        let isPlaying = false;
+        
+        // Configurar la imagen de fondo
+        // Reemplaza esta URL con la ruta de tu imagen
+        backgroundImage.src = 'images/Imagen 1m.jpg';
+        
+        // Función para reproducir música
+        function toggleMusic() {
+            if (!audio) {
+                // Reemplaza esta URL con la ruta de tu archivo MP3
+                audio = new Audio('audio/Vals.mp3');
+                audio.loop = true;
+            }
+            
+            if (isPlaying) {
+                audio.pause();
+                musicBtn.innerHTML = '<i class="fas fa-music"></i>';
+            } else {
+                audio.play();
+                musicBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            }
+            
+            isPlaying = !isPlaying;
+        }
+        
+        // Función para crear confeti
+        function createConfetti() {
+            // Limpiar confeti anterior
+            confettiContainer.innerHTML = '';
+            
+            // Crear 50 pétalos de rosa
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                // Color aleatorio
+                const colorIndex = Math.floor(Math.random() * confettiColors.length);
+                confetti.style.backgroundColor = confettiColors[colorIndex];
+                
+                // Posición horizontal aleatoria
+                const leftPos = Math.random() * 100;
+                confetti.style.left = `${leftPos}%`;
+                
+                // Tamaño aleatorio
+                const size = 8 + Math.random() * 8;
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                
+                // Duración y retraso aleatorios
+                const duration = 8 + Math.random() * 7;
+                const delay = Math.random() * 5;
+                
+                confetti.style.animationDuration = `${duration}s`;
+                confetti.style.animationDelay = `${delay}s`;
+                
+                confettiContainer.appendChild(confetti);
+            }
+            
+            // Eliminar confeti después de 15 segundos
+            setTimeout(() => {
+                confettiContainer.innerHTML = '';
+            }, 15000);
+        }
+        
+        // Event listeners
+        musicBtn.addEventListener('click', toggleMusic);
+        confettiBtn.addEventListener('click', createConfetti);
+        
+        // Efecto de deslizamiento suave al hacer scroll
+        let isScrolling = false;
+        
+        invitationContainer.addEventListener('scroll', () => {
+            if (!isScrolling) {
+                window.requestAnimationFrame(() => {
+                    isScrolling = false;
+                });
+                
+                isScrolling = true;
+            }
+        });
+    </script>
+</body>
+</html>
